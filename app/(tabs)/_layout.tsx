@@ -1,6 +1,9 @@
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Tabs } from "expo-router";
+import { useAppSelector } from "../hooks";
+import { selectCount } from "../slices/menuSlice";
 
 function TabBarIcon(props: {
   name: React.ComponentProps<typeof FontAwesome>["name"];
@@ -10,6 +13,8 @@ function TabBarIcon(props: {
 }
 
 export default function TabLayout() {
+  const count = useAppSelector(selectCount);
+
   return (
     <Tabs
       screenOptions={{
@@ -51,9 +56,18 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="gestures"
+        options={{
+          title: "Gestures",
+          tabBarIcon: ({ color, focused }) => (
+            <MaterialIcons name="gesture" size={24} color={color as string} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="about"
         options={{
-          title: "About",
+          title: `About ${count}`,
           tabBarIcon: ({ color, focused }) => (
             <Ionicons
               name={focused ? "newspaper" : "newspaper-outline"}
@@ -61,6 +75,7 @@ export default function TabLayout() {
               size={24}
             />
           ),
+          tabBarBadge: count,
         }}
       />
     </Tabs>
